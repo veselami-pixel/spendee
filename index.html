@@ -35,12 +35,6 @@ input,select{font:inherit;box-sizing:border-box;width:100%;min-height:44px;paddi
 </div>
 
 <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
-<div style="background: #6B5B59; color: #fff; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
-<div style="font-size: 13px">Na extra výdaje vám tento měsíc zbývá</div>
-<div style="font-size: 34px; font-weight: 700">{{ left }}</div>
-<div style="font-size: 13px">{{ perDay }}</div>
-<div style="font-size: 13px; border-top: 1px solid #B5A8A6; padding-top: 10px; margin-top: 6px">Už našetřeno: <b>{{ savedTotal }}</b></div>
-</div>
 <sc-if value="{{ askReview }}"><button onClick="{{ goReview }}" style="min-height: 48px; border-radius: 24px; border: 0; background: #6B5B59; color: #fff; font-weight: 600">Ohlédněte se za měsícem {{ reviewName }}</button></sc-if>
 <h2 style="margin: 8px 0 0; font-size: 17px">Dnes splnit · {{ doneToday }}</h2>
 <sc-for list="{{ daily }}" as="h" hint-placeholder-count="2">
@@ -78,10 +72,10 @@ input,select{font:inherit;box-sizing:border-box;width:100%;min-height:44px;paddi
 <sc-if value="{{ goalForm }}" hint-placeholder-val="{{ false }}">
 <div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Co si přejete?<input value="{{ gName }}" onChange="{{ setGName }}" placeholder="např. Zaběhnout 20×"></label>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Jak to sledovat?<select value="{{ gType }}" onChange="{{ setGType }}"><option value="daily">Zvyk – odškrtávat ve vybrané dny</option><option value="count">Počítat do cíle</option><option value="money">Spořit částku</option><option value="books">Číst knihy (ze seznamu)</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Jak to sledovat?<select value="{{ gType }}" onChange="{{ setGType }}"><option value="daily">Zvyk – odškrtávat ve vybrané dny</option><option value="count">Počítat do cíle</option><option value="books">Číst knihy (ze seznamu)</option></select></label>
 <sc-if value="{{ isHabit }}"><div style="font-size: 13px">Ve které dny?</div><div role="group" aria-label="Ve které dny" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px"><sc-for list="{{ formDays }}" as="d" hint-placeholder-count="7"><button onClick="{{ d.toggle }}" aria-pressed="{{ d.on }}" aria-label="{{ d.full }}" style="{{ d.style }}">{{ d.label }}</button></sc-for></div></sc-if>
 <sc-if value="{{ isHabit }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Kdy a kde? (nepovinné)<input value="{{ gCue }}" onChange="{{ setGCue }}" placeholder="např. po ranní kávě"></label></sc-if>
-<sc-if value="{{ needsTarget }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Cíl (počet nebo Kč)<input inputmode="numeric" value="{{ gTarget }}" onChange="{{ setGTarget }}"></label></sc-if>
+<sc-if value="{{ needsTarget }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Cíl (počet)<input inputmode="numeric" value="{{ gTarget }}" onChange="{{ setGTarget }}"></label></sc-if>
 <div style="color: #A3360F; font-size: 13px">{{ gError }}</div>
 <div style="display: flex; gap: 8px"><button onClick="{{ closeGoal }}" style="flex: 1; min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D">Zrušit</button><button onClick="{{ saveGoal }}" style="flex: 1; min-height: 44px; border-radius: 22px; border: 0; background: #6B5B59; color: #fff; font-weight: 600">Uložit</button></div>
 </div>
@@ -100,125 +94,6 @@ input,select{font:inherit;box-sizing:border-box;width:100%;min-height:44px;paddi
 <sc-for list="{{ pastReviews }}" as="v">
 <div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><div style="font-weight: 600">{{ v.title }}</div><div style="font-size: 13px">Šlo: {{ v.good }}</div><div style="font-size: 13px">Nešlo: {{ v.bad }}</div><div style="font-size: 13px">Změním: {{ v.change }}</div></div>
 </sc-for>
-</sc-if>
-
-<sc-if value="{{ isMoney }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ views }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
-
-<sc-if value="{{ vOverview }}">
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; color: #635B5B">Máte celkem</div>
-<div style="font-size: 30px; font-weight: 700">{{ totalMoney }}</div>
-<div style="font-size: 13px; color: #635B5B">{{ runway }}</div>
-<sc-for list="{{ balances }}" as="w"><div style="display: flex; justify-content: space-between; gap: 8px"><span>{{ w.name }}</span><b>{{ w.value }}</b></div></sc-for>
-</div>
-<sc-if value="{{ needStart }}"><button onClick="{{ goSettings }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Nastavit, kolik mám teď peněz</button></sc-if>
-<sc-if value="{{ hasSplit }}">
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border: 2px solid #6B5B59">
-<b>Rozdělit příjem {{ splitAmount }}</b>
-<div style="display: flex; justify-content: space-between; gap: 8px"><span>Na odvody a daně</span><b>{{ splitTax }}</b></div>
-<div style="display: flex; justify-content: space-between; gap: 8px"><span>Na spoření</span><b>{{ splitSave }}</b></div>
-<button onClick="{{ doSplit }}" style="min-height: 48px; border-radius: 24px; border: 0; background: #6B5B59; color: #fff; font-weight: 600; padding: 0 16px">Převést do peněženek</button>
-<button onClick="{{ skipSplit }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Teď ne</button>
-</div>
-</sc-if>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ types }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Částka v Kč<input inputmode="numeric" placeholder="0" value="{{ spend }}" onChange="{{ setSpend }}"></label>
-<div style="font-size: 13px; color: #635B5B">{{ fromLabel }}</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ fromChips }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
-<sc-if value="{{ isTransfer }}"><div style="font-size: 13px; color: #635B5B">Kam</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ toChips }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></sc-if>
-<sc-if value="{{ isExpense }}"><div style="font-size: 13px; color: #635B5B">Kategorie</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ catChips }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></sc-if>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Poznámka (nepovinné)<input placeholder="např. svatební focení" value="{{ note }}" onChange="{{ setNote }}"></label>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Datum<input type="date" value="{{ date }}" onChange="{{ setDate }}"></label>
-<div role="alert" style="color: #A3360F; font-size: 13px">{{ moveError }}</div>
-<button onClick="{{ addMove }}" style="min-height: 48px; border-radius: 24px; border: 0; background: #6B5B59; color: #fff; font-weight: 600; padding: 0 16px">Zapsat</button>
-</div>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><span style="font-size: 22px; font-weight: 700">{{ left }}</span><span style="font-size: 13px; color: #635B5B">zbývá z {{ limit }} na extra výdaje</span></div>
-<div style="height: 8px; border-radius: 4px; background: #E0DCDC"><div style="{{ limitBar }}"></div></div>
-</div>
-<sc-if value="{{ hasRegulars }}">
-<h2 style="margin: 8px 0 0; font-size: 17px">Pravidelné platby</h2>
-<sc-for list="{{ due }}" as="r"><div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 8px"><b>{{ r.name }}</b><b>{{ r.value }}</b></div><sc-if value="{{ r.open }}"><button onClick="{{ r.pay }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Zaplaceno tento měsíc</button></sc-if><sc-if value="{{ r.paid }}"><div style="font-size: 13px; color: #635B5B">Tento měsíc zaplaceno ✓</div></sc-if></div></sc-for>
-</sc-if>
-<h2 style="margin: 8px 0 0; font-size: 17px">Spoření</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 26px; font-weight: 700">{{ savedTotal }}</div>
-<div style="height: 8px; border-radius: 4px; background: #E0DCDC"><div style="{{ saveBar }}"></div></div>
-<div style="font-size: 13px; color: #635B5B">{{ saveText }}</div>
-</div>
-<h2 style="margin: 8px 0 0; font-size: 17px">Chci si koupit</h2>
-<div style="font-size: 13px; color: #635B5B">Než něco koupíte, dejte to sem a počkejte 2 dny.</div>
-<sc-for list="{{ wishes }}" as="w" hint-placeholder-count="2">
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; gap: 8px; font-weight: 600"><span>{{ w.name }}</span><span>{{ w.price }}</span></div>
-<div style="font-size: 13px; color: #635B5B">{{ w.note }}</div>
-<button onClick="{{ w.skip }}" style="min-height: 48px; border-radius: 24px; border: 0; background: #6B5B59; color: #fff; font-weight: 600; padding: 0 16px">Nekoupím, peníze odložím</button>
-<sc-if value="{{ w.ready }}" hint-placeholder-val="{{ false }}"><button onClick="{{ w.buy }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Přesto koupím</button></sc-if>
-</div>
-</sc-for>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Co to je?<input value="{{ wName }}" onChange="{{ setWName }}" placeholder="např. boty"></label>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Cena (Kč)<input inputmode="numeric" value="{{ wPrice }}" onChange="{{ setWPrice }}" placeholder="0"></label>
-<div style="color: #A3360F; font-size: 13px">{{ wError }}</div>
-<button onClick="{{ addWish }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Dát na seznam</button>
-</div>
-<sc-if value="{{ hasMoves }}">
-<h2 style="margin: 8px 0 0; font-size: 17px">Pohyby</h2>
-<div style="background: #fff; border-radius: 14px; padding: 4px 8px 4px 16px; display: flex; flex-direction: column">
-<sc-for list="{{ moveRows }}" as="m">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 52px"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600">{{ m.name }}</span><span style="font-size: 13px; color: #635B5B">{{ m.sub }}</span></span><b>{{ m.value }}</b><button onClick="{{ m.remove }}" aria-label="{{ m.removeLabel }}" style="border: 0; background: none; color: #635B5B; min-width: 44px; min-height: 44px; font-size: 20px">×</button></div>
-</sc-for>
-</div>
-</sc-if>
-</sc-if>
-
-<sc-if value="{{ vCharts }}">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><button onClick="{{ prevMonth }}" aria-label="Předchozí měsíc" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">‹</button><b>{{ monthTitle }}</b><button onClick="{{ nextMonth }}" aria-label="Další měsíc" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">›</button></div>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; gap: 8px"><span>Přijato</span><b>{{ mIncome }}</b></div>
-<div style="display: flex; justify-content: space-between; gap: 8px"><span>Vydáno</span><b>{{ mExpense }}</b></div>
-<div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #E0DCDC; padding-top: 10px"><span>Rozdíl</span><b>{{ mRest }}</b></div>
-</div>
-<h2 style="margin: 8px 0 0; font-size: 17px">Kam šly peníze</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<sc-if value="{{ noChart }}"><div style="font-size: 13px; color: #635B5B">V tomto měsíci zatím žádné výdaje.</div></sc-if>
-<sc-for list="{{ catBars }}" as="b"><div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; gap: 8px"><span>{{ b.name }}</span><b>{{ b.value }}</b></div><div style="height: 8px; border-radius: 4px; background: #E0DCDC"><div style="{{ b.bar }}"></div></div><div style="{{ b.noteStyle }}">{{ b.note }}</div></div></sc-for>
-</div>
-<h2 style="margin: 8px 0 0; font-size: 17px">Posledních 6 měsíců</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; color: #635B5B">Tmavý sloupec jsou příjmy, světlý výdaje.</div>
-<sc-for list="{{ months }}" as="m"><div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><b>{{ m.name }}</b><span>+ {{ m.income }} · − {{ m.expense }}</span></div><div style="height: 8px; border-radius: 4px; background: #E0DCDC"><div style="{{ m.inBar }}"></div></div><div style="height: 8px; border-radius: 4px; background: #E0DCDC"><div style="{{ m.outBar }}"></div></div></div></sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{ vSettings }}">
-<h2 style="margin: 8px 0 0; font-size: 17px">Peněženky: kolik v nich bylo na začátku</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{ startRows }}" as="w"><div style="display: flex; gap: 8px; align-items: end"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; flex: 1">{{ w.name }}<input inputmode="numeric" value="{{ w.start }}" onChange="{{ w.setStart }}" placeholder="0"></label><sc-if value="{{ w.own }}"><button onClick="{{ w.remove }}" aria-label="{{ w.removeLabel }}" style="border: 0; background: none; color: #635B5B; min-width: 44px; min-height: 44px; font-size: 20px">×</button></sc-if></div></sc-for>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Nová peněženka<input placeholder="např. PayPal" value="{{ newWallet }}" onChange="{{ setNewWallet }}"></label>
-<button onClick="{{ addWallet }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Přidat peněženku</button>
-</div>
-<h2 style="margin: 8px 0 0; font-size: 17px">Kategorie výdajů</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{ catRows }}" as="k"><div style="display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid #EBE8E8; padding-bottom: 10px"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><b>{{ k.name }}</b><button onClick="{{ k.remove }}" aria-label="{{ k.removeLabel }}" style="border: 0; background: none; color: #635B5B; min-width: 44px; min-height: 44px; font-size: 20px">×</button></div><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Měsíční limit kategorie (nepovinné)<input inputmode="numeric" placeholder="0" value="{{ k.limit }}" onChange="{{ k.setLimit }}"></label><button onClick="{{ k.toggle }}" aria-pressed="{{ k.extra }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">{{ k.extraLabel }}</button></div></sc-for>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Nová kategorie<input placeholder="např. Technika" value="{{ newCat }}" onChange="{{ setNewCat }}"></label>
-<button onClick="{{ addCat }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Přidat kategorii</button>
-</div>
-<h2 style="margin: 8px 0 0; font-size: 17px">Pravidelné platby</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{ regularRows }}" as="r"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="flex: 1">{{ r.name }}</span><b>{{ r.value }}</b><button onClick="{{ r.remove }}" aria-label="{{ r.removeLabel }}" style="border: 0; background: none; color: #635B5B; min-width: 44px; min-height: 44px; font-size: 20px">×</button></div></sc-for>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Název<input placeholder="např. nájem" value="{{ regName }}" onChange="{{ setRegName }}"></label>
-<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Částka měsíčně (Kč)<input inputmode="numeric" placeholder="0" value="{{ regAmount }}" onChange="{{ setRegAmount }}"></label>
-<button onClick="{{ addRegular }}" style="min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">Přidat platbu</button>
-</div>
-<h2 style="margin: 8px 0 0; font-size: 17px">Rozdělení každého příjmu</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; color: #635B5B">Na odvody a daně</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ taxChips }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div><div style="font-size: 13px; color: #635B5B">Na spoření</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ saveChips }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
-<h2 style="margin: 8px 0 0; font-size: 17px">Celkový limit na extra výdaje</h2>
-<div style="background: #fff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><b>{{ limit }} měsíčně</b><div style="display: flex; gap: 8px"><button onClick="{{ limitDown }}" style="flex: 1; min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">−1 000</button><button onClick="{{ limitUp }}" style="flex: 1; min-height: 44px; border-radius: 22px; border: 1px solid #877E7E; background: #fff; color: #211D1D; padding: 0 14px">+1 000</button></div></div>
-<div role="alert" style="color: #A3360F; font-size: 13px">{{ setError }}</div>
-</sc-if>
 </sc-if>
 
 <sc-if value="{{ isBooks }}" hint-placeholder-val="{{ false }}">
@@ -245,7 +120,7 @@ input,select{font:inherit;box-sizing:border-box;width:100%;min-height:44px;paddi
 <sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; justify-content: space-between; align-items: center; background: #211D1D; color: #fff; padding: 4px 20px"><span>Hotovo</span><button onClick="{{ undo }}" style="border: 0; background: none; color: #D9CCCA; min-height: 44px; font-weight: 700">Vrátit zpět</button></div>
 </sc-if>
-<nav style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-top: 1px solid #E0DCDC; padding: 8px 8px 16px">
+<nav style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #fff; border-top: 1px solid #E0DCDC; padding: 8px 8px 16px">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" aria-pressed="{{ t.active }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </nav>
 </div>
@@ -261,7 +136,7 @@ state = {
 };
 kc(n) { return n.toLocaleString('cs-CZ') + ' Kč'; }
 num(s) { const t = String(s).replace(/\s/g, ''); return /^\d+$/.test(t) ? Number(t) : 0; }
-keep() { const { goals, wishes, moves, books, wallets, cats, regulars } = this.state; return { goals, wishes, moves, books, wallets, cats, regulars }; }
+keep() { const { goals, books } = this.state; return { goals, books }; }
 change(id, fn) { this.setState({ goals: this.state.goals.map((g) => g.id === id ? fn(g) : g) }); }
 setState(p) { super.setState(p); if (this.persist) this.persist(); }
 day(d = new Date()) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -289,137 +164,18 @@ migrate(d) {
   this.state.wallets = this.state.wallets.map((w) => w.id === 'save' ? { ...w, start: save } : w);
   this.state.moves = old.map((x) => ({ id: x.id, date: x.date, type: x.kind === 'Příjem' ? 'income' : 'expense', amount: x.amount, wallet: 'main', cat: x.kind === 'Příjem' ? '' : x.kind, note: x.note || '' }));
 }
-balance(id) {
-  const s = this.state, w = s.wallets.find((x) => x.id === id);
-  return s.moves.reduce((a, m) => {
-    if (m.type === 'income' && m.wallet === id) return a + m.amount;
-    if (m.type !== 'income' && m.wallet === id) a -= m.amount;
-    if (m.type === 'transfer' && m.to === id) a += m.amount;
-    return a;
-  }, w ? w.start : 0);
-}
-addMove() {
-  const s = this.state, amount = this.num(s.spend), has = (id) => s.wallets.some((w) => w.id === id);
-  const from = has(s.from) ? s.from : 'main', to = has(s.to) ? s.to : 'save';
-  if (!amount) return this.setState({ moveError: 'Zadejte částku jako celé číslo.' });
-  if (s.kind === 'transfer' && from === to) return this.setState({ moveError: 'Vyberte dvě různé peněženky.' });
-  const date = s.date || this.day(), cat = s.cats.some((c) => c.name === s.cat) ? s.cat : (s.cats[0] ? s.cats[0].name : 'Jiné');
-  const move = { id: Date.now(), date, type: s.kind, amount, wallet: from, to: s.kind === 'transfer' ? to : '', cat: s.kind === 'expense' ? cat : '', note: s.note.trim() };
-  const split = s.kind === 'income' && (s.taxPct || s.savePct) ? { id: move.id, amount, wallet: from, date } : null;
-  this.setState({ backup: this.keep(), moves: s.moves.concat(move), split, spend: '', note: '', date: '', moveError: '' });
-}
-money(total, monthsLeft) {
-  const s = this.state, now = new Date(), today = this.day(), thisMonth = today.slice(0, 7), month = s.viewMonth || thisMonth;
-  const sum = (list) => list.reduce((a, x) => a + x.amount, 0);
-  const set = (k) => (e) => this.setState({ [k]: e.target.value });
-  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  const bar = (p, c) => 'height: 100%; border-radius: 4px; width: ' + Math.max(0, Math.min(100, p)) + '%; background: ' + (c || '#6B5B59');
-  const chip = (label, on, pick) => ({ label, on, pick, style: 'min-height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; font-weight: 600; border: 1px solid ' + (on ? '#6B5B59; background: #6B5B59; color: #fff' : '#877E7E; background: #fff; color: #211D1D') });
-  const has = (id) => s.wallets.some((w) => w.id === id);
-  const from = has(s.from) ? s.from : 'main', to = has(s.to) ? s.to : 'save';
-  const name = (id) => (s.wallets.find((w) => w.id === id) || { name: 'smazaná peněženka' }).name;
-  const cat = s.cats.some((c) => c.name === s.cat) ? s.cat : (s.cats[0] ? s.cats[0].name : 'Jiné');
-  const extra = (m) => { const c = s.cats.find((x) => x.name === m.cat); return c ? c.extra : m.cat !== 'Pravidelné'; };
-  const of = (mm, type) => s.moves.filter((m) => m.type === type && m.date.startsWith(mm));
-  const left = s.monthLimit - sum(of(thisMonth, 'expense').filter(extra));
-  const daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
-  const all = s.wallets.reduce((a, w) => a + this.balance(w.id), 0);
-  const free = all - Math.max(0, this.balance('tax'));
-  const spentAll = s.moves.filter((m) => m.type === 'expense' && m.wallet !== 'tax');
-  const first = spentAll.map((m) => m.date).sort()[0];
-  const span = first ? this.since(first) : 0;
-  const recent = new Date(); recent.setDate(recent.getDate() - 89);
-  const monthly = span >= 30 ? sum(spentAll.filter((m) => m.date >= this.day(recent))) / (Math.min(span, 90) / 30.4) : sum(s.regulars) + s.monthLimit;
-  const runway = free > 0 && monthly > 0 ? 'Bez peněz na odvody to vystačí asi na ' + (free / monthly).toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' měsíce' + (span >= 30 ? '.' : ' (zatím jen odhad z plateb a limitu).') : 'Jak dlouho vystačí, ukážu, až zadáte zůstatky.';
-  const inc = sum(of(month, 'income')), exp = sum(of(month, 'expense'));
-  const byCat = {}; of(month, 'expense').forEach((m) => { byCat[m.cat] = (byCat[m.cat] || 0) + m.amount; });
-  const names = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]);
-  const top = Math.max(1, ...names.map((n) => byCat[n]));
-  const keys = [5, 4, 3, 2, 1, 0].map((i) => { const d = new Date(month + '-15T12:00'); d.setMonth(d.getMonth() - i); return this.day(d).slice(0, 7); });
-  const peak = Math.max(1, ...keys.map((k) => Math.max(sum(of(k, 'income')), sum(of(k, 'expense')))));
-  const shift = (n) => () => { const d = new Date(month + '-15T12:00'); d.setMonth(d.getMonth() + n); this.setState({ viewMonth: this.day(d).slice(0, 7) }); };
-  const money = s.goals.find((g) => g.type === 'money');
-  const sp = s.split && s.moves.some((m) => m.id === s.split.id) ? s.split : null;
-  const spTax = sp ? Math.round(sp.amount * s.taxPct / 100) : 0, spSave = sp ? Math.round(sp.amount * s.savePct / 100) : 0;
-  const transfer = (id, amount, src, dst, date, note) => ({ id, date, type: 'transfer', amount, wallet: src, to: dst, cat: '', note });
-  const drop = (w) => s.wishes.filter((x) => x.id !== w.id);
-  const pcts = (key) => [0, 10, 15, 20, 25, 30, 35, 40].map((n) => chip(n + ' %', s[key] === n, () => this.setState({ [key]: n })));
-  return {
-    views: [['overview', 'Přehled'], ['charts', 'Grafy'], ['settings', 'Nastavení']].map(([k, l]) => chip(l, s.moneyView === k, () => this.setState({ moneyView: k, setError: '' }))),
-    vOverview: s.moneyView === 'overview', vCharts: s.moneyView === 'charts', vSettings: s.moneyView === 'settings', goSettings: () => this.setState({ moneyView: 'settings' }),
-    totalMoney: this.kc(all), runway, needStart: !s.wallets.some((w) => w.start),
-    balances: s.wallets.map((w) => ({ name: w.name, value: this.kc(this.balance(w.id)) })),
-    hasSplit: !!sp, splitAmount: sp ? this.kc(sp.amount) : '', splitTax: this.kc(spTax), splitSave: this.kc(spSave), skipSplit: () => this.setState({ split: null }),
-    doSplit: () => { const add = []; if (spTax && sp.wallet !== 'tax') add.push(transfer(Date.now(), spTax, sp.wallet, 'tax', sp.date, 'Na odvody')); if (spSave && sp.wallet !== 'save') add.push(transfer(Date.now() + 1, spSave, sp.wallet, 'save', sp.date, 'Na spoření')); this.setState({ backup: this.keep(), moves: s.moves.concat(add), split: null }); },
-    types: [['income', 'Příjem'], ['expense', 'Výdaj'], ['transfer', 'Převod']].map(([k, l]) => chip(l, s.kind === k, () => this.setState({ kind: k, moveError: '' }))),
-    isTransfer: s.kind === 'transfer', isExpense: s.kind === 'expense', fromLabel: s.kind === 'income' ? 'Do které peněženky' : 'Z které peněženky',
-    fromChips: s.wallets.map((w) => chip(w.name, w.id === from, () => this.setState({ from: w.id }))),
-    toChips: s.wallets.map((w) => chip(w.name, w.id === to, () => this.setState({ to: w.id }))),
-    catChips: s.cats.map((c) => chip(c.name, c.name === cat, () => this.setState({ cat: c.name }))),
-    spend: s.spend, note: s.note, date: s.date || today, setSpend: set('spend'), setNote: set('note'), setDate: set('date'), moveError: s.moveError, addMove: () => this.addMove(),
-    left: left < 0 ? 'přes o ' + this.kc(-left) : this.kc(left), limit: this.kc(s.monthLimit), limitBar: bar(s.monthLimit ? left / s.monthLimit * 100 : 0),
-    perDay: left > 0 ? 'do konce měsíce, asi ' + this.kc(Math.floor(left / daysLeft)) + ' na den' : 'Limit je vyčerpaný. Nový začne příští měsíc.',
-    limitUp: () => this.setState({ monthLimit: s.monthLimit + 1000 }), limitDown: () => this.setState({ monthLimit: Math.max(0, s.monthLimit - 1000) }),
-    hasRegulars: !!s.regulars.length,
-    due: s.regulars.map((r) => { const paid = s.moves.some((m) => m.regular === r.id && m.date.startsWith(thisMonth)); return { name: r.name, value: this.kc(r.amount), paid, open: !paid,
-      pay: () => this.setState({ backup: this.keep(), moves: s.moves.concat({ id: Date.now(), date: today, type: 'expense', amount: r.amount, wallet: 'main', to: '', cat: 'Pravidelné', note: r.name, regular: r.id }) }) }; }),
-    savedTotal: this.kc(total), saveBar: bar(money ? total / money.target * 100 : 0),
-    saveText: !money ? 'Tohle je zůstatek peněženky Spoření. Cíl si přidejte v Předsevzetích.' : total >= money.target ? 'Cíl ' + this.kc(money.target) + ' je splněný.' : 'Cíl ' + this.kc(money.target) + '. Do konce roku asi ' + this.kc(Math.ceil((money.target - total) / monthsLeft)) + ' měsíčně.',
-    wishes: s.wishes.map((w) => { const ready = Date.now() - w.added >= 1728e5; return { name: w.name, price: this.kc(w.price), ready,
-      note: ready ? 'Dva dny uplynuly. Opravdu to chcete?' : 'Rozmyslete se do ' + new Date(w.added + 1728e5).toLocaleString('cs-CZ', { weekday: 'long', hour: '2-digit', minute: '2-digit' }) + '.',
-      skip: () => this.setState({ backup: this.keep(), wishes: drop(w), moves: s.moves.concat(transfer(Date.now(), w.price, 'main', 'save', today, 'Nekoupené: ' + w.name)) }),
-      buy: () => this.setState({ backup: this.keep(), wishes: drop(w), moves: s.moves.concat({ id: Date.now(), date: today, type: 'expense', amount: w.price, wallet: 'main', to: '', cat: s.cats.some((c) => c.name === 'Nákupy') ? 'Nákupy' : cat, note: w.name }) }) }; }),
-    hasMoves: !!s.moves.length,
-    moveRows: s.moves.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 30).map((m) => {
-      const label = m.note || (m.type === 'income' ? 'Příjem' : m.type === 'transfer' ? 'Převod' : m.cat);
-      const where = m.type === 'transfer' ? name(m.wallet) + ' → ' + name(m.to) : (m.type === 'expense' ? m.cat + ' · ' : '') + name(m.wallet);
-      return { name: label, sub: where + ' · ' + new Date(m.date + 'T12:00').toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' }),
-        value: (m.type === 'income' ? '+ ' : m.type === 'expense' ? '− ' : '') + this.kc(m.amount), removeLabel: 'Smazat záznam ' + label,
-        remove: () => this.setState({ backup: this.keep(), moves: s.moves.filter((x) => x.id !== m.id) }) };
-    }),
-    monthTitle: cap(this.monthName(month)), prevMonth: shift(-1), nextMonth: shift(1), mIncome: this.kc(inc), mExpense: this.kc(exp), mRest: this.kc(inc - exp),
-    noChart: !names.length,
-    catBars: names.map((n) => { const c = s.cats.find((x) => x.name === n), lim = c ? c.limit : 0, over = lim && byCat[n] > lim; return { name: n, value: this.kc(byCat[n]), bar: bar(byCat[n] / top * 100, over ? '#C2491D' : '#6B5B59'),
-      note: (exp ? Math.round(byCat[n] / exp * 100) : 0) + ' % výdajů' + (lim ? over ? ' · přes limit o ' + this.kc(byCat[n] - lim) : ' · limit ' + this.kc(lim) : ''), noteStyle: 'font-size: 13px; color: ' + (over ? '#A3360F; font-weight: 700' : '#635B5B') }; }),
-    months: keys.map((k) => { const i = sum(of(k, 'income')), o = sum(of(k, 'expense')); return { name: cap(this.monthName(k)), income: this.kc(i), expense: this.kc(o), inBar: bar(i / peak * 100, '#433736'), outBar: bar(o / peak * 100, '#B5A8A6') }; }),
-    startRows: s.wallets.map((w) => ({ name: w.name, start: w.start || '', own: !['main', 'save', 'tax'].includes(w.id), removeLabel: 'Smazat peněženku ' + w.name,
-      setStart: (e) => this.setState({ wallets: this.state.wallets.map((x) => x.id === w.id ? { ...x, start: this.num(e.target.value) } : x) }),
-      remove: () => s.moves.some((m) => m.wallet === w.id || m.to === w.id) ? this.setState({ setError: 'Peněženka má zapsané pohyby, nejdřív je smažte.' }) : this.setState({ backup: this.keep(), wallets: s.wallets.filter((x) => x.id !== w.id), setError: '' }) })),
-    newWallet: s.newWallet, setNewWallet: set('newWallet'),
-    addWallet: () => { const n = this.state.newWallet.trim(); if (!n || s.wallets.some((w) => w.name === n)) return this.setState({ setError: 'Zadejte nový název peněženky.' }); this.setState({ wallets: this.state.wallets.concat({ id: 'w' + Date.now(), name: n, start: 0 }), newWallet: '', setError: '' }); },
-    catRows: s.cats.map((c) => { const change = (patch) => this.setState({ cats: this.state.cats.map((x) => x.name === c.name ? { ...x, ...patch } : x) }); return { name: c.name, limit: c.limit || '', extra: c.extra, removeLabel: 'Smazat kategorii ' + c.name,
-      extraLabel: c.extra ? '✓ Počítá se do limitu na extra výdaje' : 'Nepočítá se do limitu na extra výdaje',
-      setLimit: (e) => change({ limit: this.num(e.target.value) }), toggle: () => change({ extra: !c.extra }),
-      remove: () => this.setState({ backup: this.keep(), cats: s.cats.filter((x) => x.name !== c.name) }) }; }),
-    newCat: s.newCat, setNewCat: set('newCat'),
-    addCat: () => { const n = this.state.newCat.trim(); if (!n || s.cats.some((c) => c.name === n)) return this.setState({ setError: 'Zadejte nový název kategorie.' }); this.setState({ cats: this.state.cats.concat({ name: n, limit: 0, extra: true }), newCat: '', setError: '' }); },
-    regularRows: s.regulars.map((r) => ({ name: r.name, value: this.kc(r.amount), removeLabel: 'Smazat platbu ' + r.name, remove: () => this.setState({ backup: this.keep(), regulars: s.regulars.filter((x) => x.id !== r.id) }) })),
-    regName: s.regName, regAmount: s.regAmount, setRegName: set('regName'), setRegAmount: set('regAmount'),
-    addRegular: () => { const n = this.state.regName.trim(), a = this.num(this.state.regAmount); if (!n || !a) return this.setState({ setError: 'Vyplňte název i částku platby.' }); this.setState({ regulars: this.state.regulars.concat({ id: Date.now(), name: n, amount: a }), regName: '', regAmount: '', setError: '' }); },
-    taxChips: pcts('taxPct'), saveChips: pcts('savePct'), setError: s.setError
-  };
-}
 saveGoal() {
   const s = this.state, name = s.gName.trim(), target = this.num(s.gTarget);
   if (!name) return this.setState({ gError: 'Napište, co si přejete.' });
   if (s.gType === 'daily' && !s.gDays.length) return this.setState({ gError: 'Vyberte aspoň jeden den.' });
   if (s.gType !== 'daily' && !target) return this.setState({ gError: 'Zadejte cíl jako číslo.' });
-  if (s.gType === 'money' && s.goals.some((g) => g.type === 'money')) return this.setState({ gError: 'Spořicí cíl už máte. Nejdřív ho smažte.' });
   this.setState({ goals: s.goals.concat({ id: Date.now(), type: s.gType, name, target, value: 0, dates: [], created: this.day(), days: s.gType === 'daily' ? s.gDays : null, cue: s.gType === 'daily' ? s.gCue.trim() : '' }), goalForm: false, gName: '', gTarget: '', gCue: '', gDays: [0, 1, 2, 3, 4, 5, 6], gError: '', backup: null });
-}
-addWish() {
-  const s = this.state, name = s.wName.trim(), price = this.num(s.wPrice);
-  if (!name || !price) return this.setState({ wError: 'Vyplňte název i cenu.' });
-  this.setState({ wishes: s.wishes.concat({ id: Date.now(), name, price, added: Date.now() }), wName: '', wPrice: '', wError: '', backup: null });
 }
 renderVals() {
   const s = this.state;
-  const total = this.balance('save');
   const today = this.day(), now = new Date();
-  const monthsLeft = now.getFullYear() < 2027 ? 12 : Math.max(1, 12 - now.getMonth());
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const bar = (p, c) => 'height: 100%; border-radius: 4px; width: ' + Math.max(0, Math.min(100, p)) + '%; background: ' + c;
-  const money = s.goals.find((g) => g.type === 'money');
   const habits = s.goals.filter((g) => g.type === 'daily');
   const daily = habits.filter((g) => this.daysOf(g).includes(this.weekday(now))).map((g) => ({
     name: g.name, done: g.dates.includes(today), mark: g.dates.includes(today) ? '✓' : '',
@@ -428,10 +184,9 @@ renderVals() {
     missed: !g.dates.includes(today) && this.missed(g),
     toggle: () => this.change(g.id, (x) => ({ ...x, dates: x.dates.includes(today) ? x.dates.filter((d) => d !== today) : x.dates.concat(today) }))
   }));
-  const goals = s.goals.map((g, i) => {
+  const goals = s.goals.filter((g) => g.type !== 'money').map((g, i) => {
     let pct, status;
     if (g.type === 'daily') { const d = g.dates.length, all = Math.max(this.planned(g), d); pct = all ? Math.round(d / all * 100) : 0; status = all ? d + ' z ' + all + ' plánovaných dní' : 'první plánovaný den teprve přijde'; }
-    else if (g.type === 'money') { pct = Math.round(total / g.target * 100); status = this.kc(total) + ' z ' + this.kc(g.target); }
     else if (g.type === 'books') { const n = s.books.filter((b) => b.done).length; pct = Math.round(n / g.target * 100); status = n + ' z ' + g.target + (n >= g.target ? ' · splněno' : ' · ze seznamu knih'); }
     else { pct = Math.round(g.value / g.target * 100); status = g.value + ' z ' + g.target + (g.value >= g.target ? ' · splněno' : ''); }
     return { cue: g.cue || '', setCue: (e) => this.change(g.id, (x) => ({ ...x, cue: e.target.value })), isHabit: g.type === 'daily', days: g.type === 'daily' ? this.chips(this.daysOf(g), (v) => { if (v.length) this.change(g.id, (x) => ({ ...x, days: v })); }) : [], no: i + 1, name: g.name, status, pctText: 'Splněno ' + pct + ' %', bar: bar(pct, '#6B5B59'), isCount: g.type === 'count',
@@ -459,28 +214,27 @@ renderVals() {
     if (!(d.good + d.bad + d.change).trim()) return this.setState({ reviewNote: 'Vyplňte aspoň jednu odpověď.' });
     this.setState({ reviews: { ...this.state.reviews, [rm]: { good: d.good, bad: d.bad, change: d.change } }, reviewNote: 'Uloženo.' });
   };
-  const titles = { today: 'Dnes', goals: 'Předsevzetí', money: 'Peníze', books: 'Knihy' };
+  const titles = { today: 'Dnes', goals: 'Předsevzetí', books: 'Knihy' };
   const tabs = Object.keys(titles).map((k) => ({
     label: titles[k], active: s.tab === k, go: () => this.setState({ tab: k }),
     style: 'min-height: 48px; border: 0; border-radius: 24px; font-size: 14px; padding: 0; font-weight: 600; background: ' + (s.tab === k ? '#EAE5E4; color: #433736' : 'transparent; color: #635B5B')
   }));
   const set = (k) => (e) => this.setState({ [k]: e.target.value });
   const out = {
-    overline: { today: cap(now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' })), goals: 'Moje předsevzetí 2027', money: 'Příjmy, výdaje a spoření', books: 'Reading list 2027' }[s.tab], heading: titles[s.tab],
-    isToday: s.tab === 'today', isGoals: s.tab === 'goals', isMoney: s.tab === 'money', gCue: s.gCue, setGCue: set('gCue'),
+    overline: { today: cap(now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' })), goals: 'Moje předsevzetí 2027', books: 'Reading list 2027' }[s.tab], heading: titles[s.tab],
+    isToday: s.tab === 'today', isGoals: s.tab === 'goals', gCue: s.gCue, setGCue: set('gCue'),
     reviewName: this.monthName(rm), rGood: draft.good, rBad: draft.bad, rChange: draft.change, setRGood: setR('good'), setRBad: setR('bad'), setRChange: setR('change'), saveReview, reviewNote: s.reviewNote,
     askReview: now.getDate() <= 7 && rm >= '2027-01' && !s.reviews[rm] && !!s.goals.length, goReview: () => this.setState({ tab: 'goals' }),
     pastReviews: Object.keys(s.reviews).filter((k) => k !== rm).sort().reverse().map((k) => ({ title: cap(this.monthName(k)), ...s.reviews[k] })), isBooks: s.tab === 'books', tabs,
     books, addBook, bName: s.bName, bError: s.bError, setBName: set('bName'), bookCount: s.books.length ? 'Přečteno ' + s.books.filter((b) => b.done).length + ' z ' + s.books.length + ' na seznamu' : 'Zatím prázdné. Přidejte první knihu.',
-    wName: s.wName, wPrice: s.wPrice, wError: s.wError, setWName: set('wName'), setWPrice: set('wPrice'), addWish: () => this.addWish(),
     daily, noDaily: !daily.length, noDailyText: habits.length ? 'Na dnešek nemáte naplánovaný žádný zvyk.' : 'Zatím žádný zvyk. Přidejte ho v záložce Předsevzetí.', isHabit: s.gType === 'daily', formDays: this.chips(s.gDays, (v) => this.setState({ gDays: v })), doneToday: daily.filter((d) => d.done).length + ' z ' + daily.length,
-    goals, goalCount: s.goals.length ? s.goals.length + ' na seznamu' : 'Zatím prázdné. Přidejte první předsevzetí.', hasGoals: !!s.goals.length, hasBooks: !!s.books.length, goalForm: s.goalForm, closedGoal: !s.goalForm,
+    goals, goalCount: goals.length ? goals.length + ' na seznamu' : 'Zatím prázdné. Přidejte první předsevzetí.', hasGoals: !!goals.length, hasBooks: !!s.books.length, goalForm: s.goalForm, closedGoal: !s.goalForm,
     openGoal: () => this.setState({ goalForm: true }), closeGoal: () => this.setState({ goalForm: false, gError: '' }),
     saveGoal: () => this.saveGoal(), gName: s.gName, gType: s.gType, gTarget: s.gTarget, gError: s.gError, needsTarget: s.gType !== 'daily',
     setGName: set('gName'), setGType: set('gType'), setGTarget: set('gTarget'),
     canUndo: !!s.backup, undo: () => this.setState({ ...s.backup, backup: null })
   };
-  return Object.assign(out, this.money(total, monthsLeft));
+  return out;
 }
 }
 
